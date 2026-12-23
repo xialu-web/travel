@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>“夏”一站 “欢”乐出发—首尔</title>
+<meta name="theme-color" content="#f7f4eb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="seoul-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="seoul-icon-192.png">
+<style>
+:root{
+  --bg:#f4f7f6; --card:#ffffff; --ink:#1c2b2a; --sub:#5b6b69; --line:#e4ecea;
+  --brand:#0e8f7e; --brand-d:#0a7264; --brand-l:#e6f5f2; --amber:#b26a0c; --amber-l:#fdf3e1;
+  --red:#c0392b; --red-l:#fdeceb; --shadow:0 4px 18px rgba(16,60,54,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;line-height:1.62;font-size:15px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{max-width:880px;margin:0 auto;padding:12px 16px 8px}
+.hd h1{margin:0;font-size:18px;letter-spacing:.5px}
+.hd p{margin:2px 0 10px;color:var(--sub);font-size:12.5px}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--sub);padding:7px 16px;border-radius:999px;font-size:14px;cursor:pointer;font-family:inherit;transition:.15s}
+.tabs button.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+main{max-width:880px;margin:0 auto;padding:16px 16px 96px}
+.page{display:none}
+.page.on{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+h2{font-size:17px;margin:0 0 4px}
+h3{font-size:15px;margin:14px 0 8px}
+.sub{color:var(--sub);font-size:13px;margin:0 0 10px}
+.badge{display:inline-block;font-size:11px;padding:1px 6px;border-radius:6px;vertical-align:1px;margin:0 2px;white-space:nowrap}
+.b-ok{background:var(--brand-l);color:var(--brand-d)}
+.b-wait{background:var(--amber-l);color:var(--amber)}
+.b-imp{background:var(--red-l);color:var(--red)}
+.pills{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px;padding-bottom:2px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pills button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--sub);padding:6px 14px;border-radius:999px;font-size:13.5px;cursor:pointer;font-family:inherit}
+.pills button.on{background:var(--brand-l);border-color:#b9e0d8;color:var(--brand-d);font-weight:600}
+.subpage{display:none}.subpage.on{display:block}
+/* checklist */
+.prog{display:flex;align-items:center;gap:12px;margin:8px 0 4px}
+.bar{flex:1;height:10px;background:#e8f0ee;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22b39f,#0e8f7e);border-radius:99px;transition:width .25s}
+.prog b{font-size:13px;color:var(--brand-d);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ck-group{margin-top:14px}
+.ck-group h4{margin:0 0 6px;font-size:14px;display:flex;align-items:center;gap:6px}
+.ck-group h4 em{font-style:normal;font-size:12px;color:var(--sub);font-weight:400}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-radius:10px;cursor:pointer;transition:.12s}
+.ck:hover{background:#f7fbfa}
+.ck input{margin:4px 0 0;width:17px;height:17px;accent-color:var(--brand);flex:0 0 auto;cursor:pointer}
+.ck .tx{font-size:14px}
+.ck .nt{display:block;font-size:12.5px;color:var(--sub);margin-top:1px}
+.ck.done .tx{color:#9aabaa;text-decoration:line-through}
+.ck.done .nt{color:#b3c1bf}
+/* flow */
+.flow{position:relative;margin:8px 0 4px;padding-left:6px}
+.step{position:relative;padding:0 0 14px 34px;border-left:2px solid #d9ebe6;margin-left:10px}
+.step:last-child{border-left-color:transparent;padding-bottom:2px}
+.step .n{position:absolute;left:-13px;top:0;width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.step b{display:block;font-size:14px;margin-bottom:1px}
+.step span{font-size:13px;color:var(--sub);display:block}
+/* table */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:6px 0 4px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:520px}
+table.t-sm{min-width:300px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f3f9f7;color:var(--brand-d);font-weight:600;white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+/* route */
+.route{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 2px}
+.route .node{background:var(--brand-l);color:var(--brand-d);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:500}
+.route .ar{color:#9fb8b4;font-size:12px}
+/* timeline */
+.day-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:2px}
+.day-head .d{font-size:12px;font-weight:700;color:#fff;background:var(--brand);border-radius:8px;padding:2px 9px}
+.day-head h2{margin:0}
+.tl{margin-top:8px}
+.tl-item{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.tl-item:last-child{border-bottom:none}
+.tl-item .t{font-size:13px;font-weight:700;color:var(--brand-d);font-variant-numeric:tabular-nums;padding-top:1px}
+.tl-item .c b{font-size:14.5px}
+.tl-item .c p{margin:2px 0 0;font-size:13px;color:var(--sub)}
+.note{background:#f7fbfa;border:1px solid #e0efeb;border-radius:12px;padding:10px 12px;font-size:13px;margin-top:10px}
+.note.warn{background:var(--amber-l);border-color:#f5e0bd}
+.note.imp{background:var(--red-l);border-color:#f6d2ce}
+.note b{color:var(--ink)}
+/* ledger */
+.btn{border:none;border-radius:12px;padding:10px 16px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;background:var(--brand);color:#fff}
+.btn:hover{background:var(--brand-d)}
+.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--sub);font-weight:500}
+.btn.sm{padding:5px 11px;font-size:12.5px;border-radius:999px}
+.empty{text-align:center;color:#9fb0ae;font-size:13px;padding:22px 0 18px;line-height:1.7}
+.links{display:grid;gap:8px;margin-top:6px}
+.lk{display:flex;justify-content:space-between;align-items:center;gap:10px;text-decoration:none;background:#fff7f7;border:1px solid #f6dede;color:#b03030;border-radius:12px;padding:9px 12px;font-size:13.5px;font-weight:500}
+.lk:hover{background:#fdeeee}
+.lk small{color:#c98a8a;font-weight:400;white-space:nowrap}
+.ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;color:#334442}
+.ul li{margin:4px 0}
+.ul li b{color:var(--ink)}
+svg{max-width:100%;height:auto;display:block;margin:6px auto}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--sub);justify-content:center;margin-top:4px}
+.legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:2px;margin-right:4px}
+footer{text-align:center;font-size:12px;color:#9db0ad;padding:8px 16px 30px}
+/* ---- 记账 ---- */
+.fx-card{border-color:#cfeae4;background:linear-gradient(180deg,#f1faf8,#fff)}
+.fx-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.fx-live{font-size:11.5px;color:var(--brand-d);background:var(--brand-l);border-radius:999px;padding:2px 9px;font-weight:600}
+.conv{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end;margin-top:10px}
+.cbox label{display:block;font-size:12px;color:var(--sub);margin-bottom:5px;font-weight:600}
+.cbox input{width:100%;padding:12px 13px;border:1.5px solid #d9ebe6;border-radius:14px;font-size:20px;font-weight:700;font-family:inherit;color:var(--brand-d);background:#fff;font-variant-numeric:tabular-nums}
+.cbox input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(14,143,126,.1)}
+.cbox input::placeholder{font-weight:400;font-size:13.5px;color:#a9bab7}
+.ceq{font-size:19px;color:#9fb8b4;padding-bottom:12px;font-weight:700}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.quick button{border:1px solid #d9ebe6;background:#fff;color:var(--brand-d);border-radius:999px;padding:4px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;font-variant-numeric:tabular-nums;transition:.12s}
+.quick button:hover{background:var(--brand-l);border-color:#b9e0d8}
+.quick button:active{transform:scale(.96)}
+.rate-bar{margin-top:11px;display:flex;align-items:center;gap:10px;justify-content:space-between;background:#effaf7;border:1px solid #d5eee8;border-radius:11px;padding:8px 11px;font-size:12.5px;color:var(--brand-d);line-height:1.55}
+.rate-bar b{font-size:13.5px;font-weight:700}
+.rate-bar small{color:var(--sub);font-size:11.5px}
+.rate-bar.err{background:var(--amber-l);border-color:#f5e0bd;color:var(--amber)}
+.rate-bar.err small{color:var(--amber)}
+.fx-btn{flex:0 0 auto;border:1px solid #bfe3db;background:#fff;color:var(--brand-d);border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.fx-btn:hover{background:var(--brand-l)}
+.rate-bar.err .fx-btn{border-color:#ecd3a5;color:var(--amber)}
+
+/* 机票（自己填） */
+.flight-card{padding:14px 16px}
+.flight-row{display:flex;align-items:center;gap:12px}
+.fl-ico{width:42px;height:42px;border-radius:13px;background:#e8f1fe;display:flex;align-items:center;justify-content:center;font-size:20px;flex:0 0 auto}
+.fl-in{flex:1;min-width:0}
+.fl-in label{display:block;font-size:12.5px;color:var(--sub);font-weight:600;margin-bottom:5px}
+.fl-in input{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font-size:18px;font-weight:700;font-family:inherit;background:#fbfdfc;color:var(--ink);font-variant-numeric:tabular-nums}
+.fl-in input:focus{outline:none;border-color:var(--brand);background:#fff}
+.fl-in input::placeholder{font-weight:400;font-size:13px;color:#a9bab7}
+.fl-out{margin-top:8px;font-size:12.5px;color:var(--sub);line-height:1.65}
+.fl-out b{color:var(--brand-d);font-variant-numeric:tabular-nums}
+
+/* 记一笔 */
+.entry-card{padding:16px}
+.entry-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.entry-head h2{margin:0}
+.dchips{display:flex;gap:4px;background:#f1f6f4;border-radius:999px;padding:3px}
+.dchips button{border:none;background:none;padding:4px 11px;border-radius:999px;font-size:12.5px;color:var(--sub);cursor:pointer;font-family:inherit;font-weight:600;white-space:nowrap}
+.dchips button.on{background:#fff;color:var(--brand-d);box-shadow:0 1px 4px rgba(16,60,54,.12)}
+.c-label{font-size:12px;color:var(--sub);font-weight:600;margin:14px 0 7px;letter-spacing:.2px}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:8px}
+.cat-tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px 9px;border:1.5px solid transparent;background:#f6f9f8;border-radius:15px;cursor:pointer;font-family:inherit;color:var(--sub);transition:.15s}
+.cat-tile .ct-ico{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;background:var(--cbg);transition:.15s;line-height:1}
+.cat-tile .ct-name{font-size:12.5px;line-height:1}
+.cat-tile:hover{background:#eef4f2}
+.cat-tile.on{background:#fff;border-color:var(--c);box-shadow:0 6px 16px -8px var(--c)}
+.cat-tile .ct-ico i{font-style:normal;display:block;line-height:1}
+.cat-tile.on .ct-ico{background:var(--c);transform:scale(1.03)}
+.cat-tile.on .ct-ico i{filter:brightness(0) invert(1)}
+.cat-tile.on .ct-name{color:var(--ink);font-weight:700}
+.cat-tile.on::after{content:"✓";position:absolute;top:6px;right:8px;width:16px;height:16px;border-radius:50%;background:var(--c);color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1}
+.sel-wrap{position:relative}
+.sel-wrap select{width:100%;appearance:none;-webkit-appearance:none;padding:11px 36px 11px 13px;border:1.5px solid var(--line);border-radius:12px;font-size:14.5px;font-family:inherit;font-weight:600;color:var(--ink);background:#fbfdfc;cursor:pointer}
+.sel-wrap select:focus{outline:none;border-color:var(--brand);background:#fff}
+.sel-wrap::after{content:"";position:absolute;right:15px;top:50%;width:7px;height:7px;border-right:2px solid #8fa5a2;border-bottom:2px solid #8fa5a2;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.amt-row{display:flex;gap:8px;align-items:stretch}
+.cur-seg{display:flex;background:#f1f6f4;border-radius:12px;padding:3px;flex:0 0 auto}
+.cur-seg button{border:none;background:none;padding:0 11px;border-radius:10px;font-family:inherit;font-size:12.5px;color:var(--sub);cursor:pointer;font-weight:600;white-space:nowrap}
+.cur-seg button.on{background:#fff;color:var(--brand-d);box-shadow:0 1px 4px rgba(16,60,54,.12)}
+.amt-row input{flex:1;min-width:0;width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font-size:23px;font-weight:800;text-align:right;font-family:inherit;color:var(--ink);background:#fbfdfc;font-variant-numeric:tabular-nums}
+.amt-row input:focus{outline:none;border-color:var(--brand);background:#fff}
+.amt-row input::placeholder{color:#c2d0ce;font-weight:600}
+.amt-hint{text-align:right;font-size:12px;color:var(--sub);margin-top:5px;min-height:18px;font-variant-numeric:tabular-nums}
+.txt{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;font-size:14.5px;font-family:inherit;background:#fbfdfc;color:var(--ink)}
+.txt:focus{outline:none;border-color:var(--brand);background:#fff}
+.photo-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.upbtn{flex:1;min-width:190px;display:flex;align-items:center;gap:10px;cursor:pointer;border:1.5px dashed #cfe0dc;background:#fafdfc;border-radius:14px;padding:9px 11px;transition:.15s}
+.upbtn:hover{border-color:var(--brand);background:var(--brand-l)}
+.upbtn .upico{width:36px;height:36px;border-radius:11px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;border:1px solid var(--line);flex:0 0 auto}
+.upbtn b{display:block;font-size:13px;color:var(--ink);line-height:1.4}
+.upbtn small{display:block;font-size:11.5px;color:var(--sub);line-height:1.4}
+.pv{display:flex;align-items:center;gap:6px}
+.pv img{width:54px;height:54px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.pv button{border:none;background:none;color:var(--red);font-size:12.5px;cursor:pointer;font-family:inherit;padding:4px 2px}
+.add-btn{width:100%;margin-top:14px;padding:13px;border-radius:14px;font-size:15.5px;font-weight:700;background:linear-gradient(135deg,#14a894,#0a7a6c);box-shadow:0 8px 18px -8px rgba(14,143,126,.6);transition:.15s}
+.add-btn:hover{background:linear-gradient(135deg,#12a08d,#0a7264)}
+.add-btn:active{transform:scale(.99)}
+.hintline{font-size:12px;color:#93a6a3;margin:9px 0 0;text-align:center}
+
+/* 汇总 hero */
+.hero{background:linear-gradient(135deg,#0e8f7e 0%,#0f9c88 55%,#12b09b 100%);color:#fff;border-radius:20px;padding:18px 18px 14px;box-shadow:0 12px 26px -14px rgba(14,143,126,.65);margin-bottom:14px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-46px;top:-56px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.09);pointer-events:none}
+.hero::before{content:"";position:absolute;right:34px;bottom:-78px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none}
+.sh-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.sh-label{font-size:12.5px;opacity:.86;letter-spacing:.5px}
+.sh-people{display:flex;align-items:center;gap:5px;font-size:12px;background:rgba(255,255,255,.18);padding:3px 9px 3px 10px;border-radius:999px;white-space:nowrap}
+.sh-people input{width:42px;border:none;background:#fff;color:var(--brand-d);border-radius:7px;padding:2px 3px;font-size:13px;font-weight:700;text-align:center;font-family:inherit}
+.sh-people input:focus{outline:2px solid rgba(255,255,255,.7)}
+.sh-total{font-size:clamp(28px,8vw,36px);font-weight:800;letter-spacing:.3px;line-height:1.25;margin-top:6px;font-variant-numeric:tabular-nums;position:relative;z-index:1;word-break:break-all}
+.sh-sub{font-size:12px;opacity:.82;margin-top:2px;position:relative;z-index:1;font-variant-numeric:tabular-nums}
+.sh-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.2);position:relative;z-index:1}
+.sh-stats div{text-align:center;min-width:0}
+.sh-stats div+div{border-left:1px solid rgba(255,255,255,.16)}
+.sh-stats span{display:block;font-size:11.5px;opacity:.8}
+.sh-stats b{font-size:15.5px;font-weight:700;font-variant-numeric:tabular-nums;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 每笔明细 */
+.list-card{padding:14px 16px 8px}
+.list-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}
+.list-head h3{margin:0;font-size:16px}
+.tg-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--sub);font-weight:600;padding:12px 2px 4px}
+.tg-head:first-child{padding-top:6px}
+.tg-head b{font-weight:600;color:#8fa5a2;font-variant-numeric:tabular-nums}
+.lrow{display:flex;align-items:center;gap:11px;padding:9px 2px;border-bottom:1px solid #f2f6f5}
+.tx-ico{width:44px;height:44px;border-radius:14px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:21px;background:var(--cbg,#eef2f6);position:relative;line-height:1}
+.tx-ico.photo{background:#eef4f2;cursor:zoom-in}
+.tx-ico.photo img{width:44px;height:44px;object-fit:cover;border-radius:14px;display:block}
+.tx-ico.photo .ic-badge{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;font-size:11px;line-height:1}
+.tx-main{flex:1;min-width:0}
+.tx-main b{display:block;font-size:14.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx-main span{display:block;font-size:12px;color:var(--sub);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx-amt{text-align:right;flex:0 0 auto;white-space:nowrap}
+.tx-amt b{display:block;font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.tx-amt span{display:block;font-size:11.5px;color:#9fb0ae;font-variant-numeric:tabular-nums;margin-top:1px}
+.lrow .del{flex:0 0 auto;border:none;background:none;color:#c3d0ce;font-size:17px;line-height:1;padding:7px 5px;cursor:pointer;border-radius:8px}
+.lrow .del:hover{color:var(--red);background:#fdeceb}
+
+/* 按类别汇总 */
+.donut-wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:12px 0 4px}
+.donut{width:148px;height:148px;border-radius:50%;position:relative;flex:0 0 auto;background:#eef4f2}
+.donut::after{content:"";position:absolute;inset:25px;background:#fff;border-radius:50%;box-shadow:0 2px 10px rgba(16,60,54,.1)}
+.donut .dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;line-height:1.25}
+.donut .dc span{font-size:11px;color:var(--sub)}
+.donut .dc b{font-size:16px;color:var(--brand-d);font-variant-numeric:tabular-nums}
+.dlegend{flex:1;min-width:230px;display:flex;flex-direction:column;gap:1px}
+.cat-row{display:flex;align-items:center;gap:10px;padding:5px 2px}
+.cr-ico{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;background:var(--cbg,#eef2f6);flex:0 0 auto;line-height:1}
+.cr-mid{flex:1;min-width:0}
+.cr-top{display:flex;align-items:baseline;gap:6px;font-size:13px;margin-bottom:4px}
+.cr-top b{font-weight:600}
+.cr-top em{font-style:normal;font-size:11.5px;color:#9fb0ae}
+.cr-top .cr-val{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink);font-weight:600}
+.cr-top .cr-pct{font-size:11.5px;color:var(--sub);font-variant-numeric:tabular-nums;min-width:32px;text-align:right}
+.cr-bar{height:6px;background:#eef4f2;border-radius:99px;overflow:hidden}
+.cr-bar i{display:block;height:100%;border-radius:99px}
+.lb{display:none;position:fixed;inset:0;background:rgba(10,20,18,.86);z-index:99;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:20px;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:92vw;max-height:78vh;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.lb span{color:rgba(255,255,255,.75);font-size:12.5px}
+.toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,10px);background:rgba(20,42,39,.92);color:#fff;font-size:13px;padding:8px 16px;border-radius:999px;opacity:0;transition:.22s;z-index:60;pointer-events:none;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:520px){
+  main{padding:12px 12px 90px}
+  .card{padding:14px;border-radius:14px}
+  .tl-item{grid-template-columns:52px 1fr;gap:8px}
+  .conv{grid-template-columns:1fr;gap:4px}
+  .ceq{padding:0;text-align:center;font-size:16px}
+  .cbox input{font-size:18px;padding:11px}
+  .donut{margin:0 auto}
+  .dlegend{min-width:100%}
+  .entry-card{padding:14px}
+  .cat-grid{grid-template-columns:repeat(3,1fr)}
+  .hero{padding:16px 16px 12px;border-radius:18px}
+}
+</style>
+<link rel="stylesheet" href="journal.css">
+</head>
+<body>
+
+
+<a class="skip" href="#content">跳到内容</a>
+<header class="site-head">
+  <div class="site-bar">
+    <a class="wordmark" href="#home" aria-label="首尔手记首页"><span class="brand-mark" aria-hidden="true">✳</span><span><strong>首尔手记</strong><small>SEOUL TRAVEL JOURNAL</small></span></a>
+    <nav class="tabs site-nav" id="mainTabs" aria-label="旅行日志栏目">
+      <button type="button" class="on" data-p="p0">首页</button>
+      <button type="button" data-p="p1">行前</button>
+      <button type="button" data-p="p6">机场</button>
+      <button type="button" data-p="p2">行程</button>
+      <button type="button" data-p="p4">景点</button>
+      <button type="button" data-p="p5">手记</button>
+      <button type="button" data-p="p3">记账</button>
+    </nav>
+    <button type="button" class="data-button" id="openData" title="同步与备份"><span class="status-dot" id="syncDot"></span><span>保存与备份</span></button>
+  </div>
+</header>
+
+<main id="content">
+<section class="page on" id="p0">
+  <div class="cover">
+    <div class="cover-copy">
+      <div class="eyebrow"><span class="eyebrow-line"></span> 个人旅行日志 <span class="cover-issue">／ VOL. 01</span></div>
+      <h1><span>“夏”一站</span><br><span>“欢”乐出发<span class="cover-seoul">—首尔</span></span></h1>
+      <p>从青岛飞向首尔。逛一座古宫，喝一杯咖啡，把路上喜欢的瞬间都记下来。</p>
+      <div class="cover-actions"><a class="btn" href="#airport">查看机场路线 <span aria-hidden="true">↗</span></a><a class="cover-link" href="#journal">写一篇手记 <span aria-hidden="true">→</span></a></div>
+    </div>
+    <div class="cover-art"><img src="seoul-cover.svg" width="740" height="550" alt="插画里的首尔，远处是南山塔，近处有韩屋屋顶"><span>서울 <b>·</b> SEOUL</span></div>
+    <div class="cover-ticket"><span><b>01</b> 青岛 <span aria-hidden="true">→</span> 仁川</span><span><b>02</b> 三天两夜</span><span><b>03</b> 2027.02.06–08 <small>计划</small></span></div>
+  </div>
+  <div class="section-heading home-heading"><div><span class="eyebrow">TRIP NOTES / 01</span><h2>这趟旅行的小目录</h2></div><span class="section-aside">青岛 · 仁川 · 首尔</span></div>
+  <div class="home-grid">
+    <a href="#prep" class="home-tile"><span class="tile-index">01 / BEFORE YOU GO</span><h3>行前清单</h3><p>证件、网络、现金，出发前逐项勾掉。</p><span class="tile-arrow" aria-hidden="true">↗</span></a>
+    <a href="#airport" class="home-tile"><span class="tile-index">02 / INCHEON AIRPORT</span><h3>仁川机场指示图</h3><p>选航站楼，跟着中英文路牌走到车站。</p><span class="tile-arrow" aria-hidden="true">↗</span></a>
+    <a href="#plan" class="home-tile"><span class="tile-index">03 / THREE DAYS</span><h3>三天行程</h3><p>弘大落脚，穿过旧城，再去圣水喝咖啡。</p><span class="tile-arrow" aria-hidden="true">↗</span></a>
+  </div>
+  <div class="home-note"><p><b>把计划变成回忆。</b> 照片、手记和记账可在手机上随手保存。</p><a href="#places">看看沿途景点 →</a></div>
+</section>
+
+<!-- ============ P1 行前准备 ============ -->
+<section class="page" id="p1">
+  <div class="section-heading"><div><span class="eyebrow">BEFORE YOU GO</span><h1>行前准备</h1></div></div>
+  <div class="pills" id="subTabs">
+    <button class="on" data-s="s1">✅ 准备清单</button>
+    <button data-s="s3">🚇 韩国旅行须知</button>
+  </div>
+
+  <!-- s1 checklist -->
+  <div class="subpage on" id="s1">
+    <div class="card">
+      <h2>出发前清单</h2>
+      <p class="sub">点一下就能勾掉，进度会自动保存。标为 <span class="badge b-imp">必看</span> 的项目建议优先处理。</p>
+      <div class="prog"><div class="bar"><i id="ckBar"></i></div><b id="ckTxt">0 / 0</b></div>
+      <div class="note imp" style="margin-top:10px">
+        <b>先说最重要的：签证。</b>持中国普通护照个人自由行赴韩需要提前办签证（旅游 C-3）。<span class="badge b-ok">参考</span>韩国对中国<strong>3 人及以上、经指定旅行社组团</strong>的团体游客免签入境政策已延长至 <b>2027 年 12 月 31 日</b>（最长 15 天），但<strong>个人游客不适用</strong>。办签预留 2–4 周，送签前以韩国驻青岛总领事馆 / 韩国签证申请中心（KVAC）公告为准 <span class="badge b-wait">待核实</span>。
+      </div>
+      <div id="ckList"></div>
+      <div style="margin-top:12px;display:flex;justify-content:flex-end"><button class="btn ghost sm" id="ckReset">重置勾选</button></div>
+    </div>
+  </div>
+
+  <!-- s3 tips -->
+  <div class="subpage" id="s3">
+    <div class="card">
+      <h2>在韩国怎么坐地铁</h2>
+      <ul class="ul">
+        <li><b>一张 T-money 走天下：</b>地铁、公交、便利店、很多出租车都能刷。便利店买卡，现金充值（地铁站自助机也能充）。<span class="badge b-ok">参考</span></li>
+        <li><b>进站刷一次、出站再刷一次：</b>公交<strong>上下车都要刷</strong>，不然会按全程扣费且失去换乘优惠。</li>
+        <li><b>30 分钟内换乘免费：</b>地铁↔公交、公交↔公交，用 T-money 且按规定刷上下车才享受。<span class="badge b-ok">参考</span></li>
+        <li><b>票价：</b>地铁起步 <b>₩1,550</b>（交通卡，10 公里内）；现金单程票 ₩1,650（含 ₩500 押金，出站后退回）。每超 5 公里 +₩100。公交 ₩1,400–1,500。<span class="badge b-ok">参考</span></li>
+        <li><b>运营时间：</b>大致 05:30 到 24:00，各站各线不同，末班车前一定要在 Naver Map 上查好。</li>
+        <li><b>看懂线路：</b>首尔地铁 1–9 号线 + 多条支线，颜色区分；站名有中文，按<b>站台编号和出口编号</b>走最不容易错。出口很多，1 号口和 10 号口能差 300 米。</li>
+        <li><b>导航用 Naver Map 或 KakaoMap：</b>谷歌地图在韩国步行和公交导航基本不好用，别指望它。<span class="badge b-ok">参考</span></li>
+        <li><b>别坐老弱座：</b>车厢两头的爱心座再空也别坐；地铁里可以喝水，但不要吃东西。</li>
+        <li><b>首尔站换乘很深：</b>AREX 站台在地下 7 层，带行李箱换乘 1 号线 / 4 号线预留 10–15 分钟。</li>
+      </ul>
+
+      <h2 style="margin-top:18px">在韩国怎么打车</h2>
+      <ul class="ul">
+        <li><b>用 App：</b><b>Kakao T</b>（有英文界面，先显示预估车费，可绑海外卡）、国际游客可用 <b>k.ride</b>。高峰期或下雨天打不到车很正常，优先地铁。</li>
+        <li><b>车费：</b>中型出租车起步 <b>₩4,800</b>（前 1.6 公里），之后每 131 米 +₩100；市中心大多数行程 ₩7,000–15,000。4 人拼车比地铁还便宜。<span class="badge b-ok">参考</span></li>
+        <li><b>夜间加价：</b>22:00–23:00、02:00–04:00 加 20%；<b>23:00–02:00 加 40%</b>。<span class="badge b-ok">参考</span></li>
+        <li><b>三类车：</b>普通（橙/银色，打表）｜模范（黑色豪华，起步 ₩7,000）｜国际出租车（橙色，固定价、会英语，起步 ₩8,000，需电话/线上预约）。</li>
+        <li><b>怎么付：</b>现金、信用卡、T-money 卡都可以；下车记得要小票，忘东西也好找。</li>
+        <li><b>避坑：</b>不要上主动拉客的「呼叫厢车 / Call Van」面包车，没有计价器且收费高；正规出租车都在出租车停靠点或者能用 App 叫到。</li>
+        <li><b>报地址：</b>给司机看韩文地址最稳，或直接说附近地铁站 + 出口号。</li>
+      </ul>
+
+      <h2 style="margin-top:18px">支付 · 退税 · 实用信息</h2>
+      <ul class="ul">
+        <li><b>刷卡很普及：</b>Visa / Mastercard 几乎到处能刷，小馆子和路边摊备点现金；支付宝 / 微信部分便利店、免税店可用，别完全依赖 <span class="badge b-wait">待核实</span>。</li>
+        <li><b>不用给小费：</b>餐厅、出租车都不需要。</li>
+        <li><b>退税：</b>贴有「Tax Free / 退税」标志的店，单笔消费满额可退（常见门槛 ₩15,000），带护照，结账时出示开通退税；机场自助机或柜台办理。<span class="badge b-wait">待核实</span></li>
+        <li><b>小菜免费续：</b>韩国餐厅小菜（banchan）可以免费加，饭前冰水自助。</li>
+        <li><b>紧急电话：</b>旅游咨询热线 <b>1330</b>（24 小时，有中文）｜报警 112｜急救消防 119｜外交部领事保护 <b>+86-10-12308</b>。</li>
+        <li><b>天气：</b>2 月首尔约 -5℃ 到 4℃，干燥、可能下雪结冰，穿羽绒服、带防滑鞋和暖宝宝 <span class="badge b-wait">待核实</span>。</li>
+        <li><b>插座：</b>220V，德标两圆脚，带转换插头；酒店一般不提供牙刷牙膏。</li>
+        <li><b>突然下雨 / 景点关门怎么办：</b>改去明洞、乐天免税店、COEX、室内美术馆；景区临时关闭以官方公众号 / Naver Map 实时公告为准。</li>
+      </ul>
+
+      <h3>小红书参考（点击跳转搜索页）</h3>
+      <div class="links">
+        <a class="lk" target="_blank" rel="noopener" href="https://www.xiaohongshu.com/search_result?keyword=首尔%20地铁%20攻略%20T-money">首尔地铁攻略 + T-money<small>小红书 ↗</small></a>
+        <a class="lk" target="_blank" rel="noopener" href="https://www.xiaohongshu.com/search_result?keyword=首尔%20打车%20KakaoT%20攻略">首尔打车 Kakao T 攻略<small>小红书 ↗</small></a>
+        <a class="lk" target="_blank" rel="noopener" href="https://www.xiaohongshu.com/search_result?keyword=首尔%20退税%20攻略%202026">首尔退税攻略<small>小红书 ↗</small></a>
+        <a class="lk" target="_blank" rel="noopener" href="https://www.xiaohongshu.com/search_result?keyword=韩国%20旅游%20避坑%20注意事项">韩国旅游避坑注意事项<small>小红书 ↗</small></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="page" id="p6">
+  <div class="section-heading"><div><span class="eyebrow">ICN / INCHEON INTERNATIONAL AIRPORT</span><h1>仁川机场指示图</h1><p>先看行程单上的航站楼，再按顺序找路牌。路线为流程示意，楼层与站台以机场当天指示为准。</p></div></div>
+  <div class="card airport-card">
+    <div class="airport-top"><div class="airport-label"><span>ICN</span><div><b id="airportTitle">T1 · 到达</b><small id="airportSubtitle">从飞机到弘大</small></div></div>
+      <div class="airport-switches"><div class="seg" aria-label="航站楼"><button type="button" data-terminal="T1" aria-pressed="true">T1</button><button type="button" data-terminal="T2" aria-pressed="false">T2</button></div>
+      <div class="seg" aria-label="出入境"><button type="button" data-direction="arrival" aria-pressed="true">到达</button><button type="button" data-direction="departure" aria-pressed="false">返程</button></div></div>
+    </div>
+    <div id="airportBranches" class="airport-branches"><span>出到达厅后</span><div class="seg" aria-label="市区交通"><button type="button" data-ride="rail" aria-pressed="true">机场铁路</button><button type="button" data-ride="taxi" aria-pressed="false">出租车</button><button type="button" data-ride="bus" aria-pressed="false">机场大巴</button></div></div>
+    <ol id="routeMap" class="route-map" aria-label="按顺序走"></ol>
+    <div id="currentStep" class="current-step" aria-live="polite"></div>
+    <div class="step-controls"><button class="btn ghost" type="button" id="prevStep">← 上一步</button><button class="btn" type="button" id="nextStep">下一步 →</button></div>
+  </div>
+  <div class="airport-links"><a href="https://www.airport.kr/" target="_blank" rel="noopener">仁川机场官网与航站楼地图 ↗</a><a href="https://www.arex.or.kr/" target="_blank" rel="noopener">AREX 票价与班次 ↗</a></div>
+  <details class="card airport-details"><summary>展开原行前资料 · 票价、换汇、电话卡与退税</summary><h3>先确认落在哪个航站楼</h3>
+      <div class="tw"><table>
+        <tr><th>航站楼</th><th>常见航司</th><th>到市区</th></tr>
+        <tr><td><b>T1</b></td><td>山航、东航、青岛航空、济州航空、真航空等大部分航司</td><td>AREX 普通车 ₩4,750，约 1 小时</td></tr>
+        <tr><td><b>T2</b></td><td>大韩航空、达美、法航、荷航等天合联盟航司</td><td>AREX 普通车 ₩5,350，约 1 小时 6 分</td></tr>
+      </table></div>
+      <p class="sub" style="margin-top:6px">买票时看电子行程单上的航站楼。两楼之间可以坐免费接驳巴士 05:00–23:00 约 10 分钟一班（T1 3 层 8 号口 ↔ T2 3 层 4/5 号口），或 AREX 6 分钟 ₩1,050。<span class="badge b-ok">参考</span></p>
+
+      <h3>机场铁路 AREX 示意图</h3>
+      <svg viewBox="0 0 680 178" role="img" aria-label="AREX 机场铁路线路示意">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1fb7a2"/><stop offset="1" stop-color="#0e8f7e"/></linearGradient>
+        </defs>
+        <!-- direct line -->
+        <line x1="70" y1="46" x2="610" y2="46" stroke="#e08a1e" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 0"/>
+        <text x="70" y="30" font-size="12" fill="#b26a0c" font-weight="700">直达列车 직통</text>
+        <text x="610" y="30" font-size="11" fill="#b26a0c" text-anchor="end">T1→首尔站 43 分钟 · ₩13,000 · 指定座</text>
+        <!-- normal line -->
+        <line x1="70" y1="98" x2="610" y2="98" stroke="url(#g1)" stroke-width="7" stroke-linecap="round"/>
+        <text x="70" y="140" font-size="12" fill="#0a7264" font-weight="700">普通列车 일반</text>
+        <text x="610" y="140" font-size="11" fill="#0a7264" text-anchor="end">T1 ₩4,750 / T2 ₩5,350 · 约 1 小时 · 刷 T-money</text>
+        <!-- stations normal -->
+        <g font-size="11.5" fill="#1c2b2a" text-anchor="middle">
+          <circle cx="70" cy="98" r="8" fill="#fff" stroke="#0e8f7e" stroke-width="3.5"/><text x="70" y="122" font-weight="700">T2</text>
+          <circle cx="160" cy="98" r="8" fill="#fff" stroke="#0e8f7e" stroke-width="3.5"/><text x="160" y="122" font-weight="700">T1</text>
+          <circle cx="268" cy="98" r="6" fill="#0e8f7e"/><text x="268" y="122">金浦机场</text>
+          <circle cx="356" cy="98" r="6" fill="#0e8f7e"/><text x="356" y="122">数码媒体城</text>
+          <circle cx="444" cy="98" r="6" fill="#0e8f7e"/><text x="444" y="122">弘大入口</text>
+          <circle cx="520" cy="98" r="6" fill="#0e8f7e"/><text x="520" y="122">孔德</text>
+          <circle cx="610" cy="98" r="8" fill="#fff" stroke="#0e8f7e" stroke-width="3.5"/><text x="610" y="122" font-weight="700">首尔站</text>
+        </g>
+        <!-- direct stations -->
+        <g>
+          <circle cx="70" cy="46" r="7" fill="#fff" stroke="#e08a1e" stroke-width="3.5"/>
+          <circle cx="160" cy="46" r="7" fill="#fff" stroke="#e08a1e" stroke-width="3.5"/>
+          <circle cx="610" cy="46" r="7" fill="#fff" stroke="#e08a1e" stroke-width="3.5"/>
+        </g>
+        <text x="340" y="170" font-size="10.5" fill="#8aa09d" text-anchor="middle">示意图，只画主要站；普通车途中还停云西、永宗、清罗、黔岩、桂阳、麻谷渡口等站</text>
+      </svg>
+      <div class="legend">
+        <span><i style="background:#0e8f7e"></i>普通列车：刷 T-money，站站停，去弘大 / 孔德最顺</span>
+        <span><i style="background:#e08a1e"></i>直达列车：单独买票，不停站直达首尔站</span>
+      </div>
+      <div class="note warn" style="margin-top:10px"><b>最容易坐错：</b>直达车不能用 T-money，两个车检票口不一样，刷卡前先看头顶标牌；直达车要单独买票，发车前 3 分钟停止上车。住弘大 / 明洞方向，坐<strong>普通车在弘大入口下车</strong>比直达车到首尔站再折返更省。</div>
+
+      <h3>去市区 4 种方式对比</h3>
+      <div class="tw"><table>
+        <tr><th>方式</th><th class="num">费用（成人单程）</th><th>耗时</th><th>适合谁</th></tr>
+        <tr><td><b>AREX 普通车</b><br><span class="sub">刷 T-money 进站</span></td><td class="num">₩4,750（T1）<br>₩5,350（T2）</td><td>约 1 小时到首尔站；到弘大入口约 50 分钟</td><td>✅ 大多数游客；住弘大、孔德、首尔站周边首选</td></tr>
+        <tr><td><b>AREX 直达车</b><br><span class="sub">单独购票，指定座</span></td><td class="num">₩13,000</td><td>T1 43 分钟 / T2 51 分钟到首尔站</td><td>行李多不想站、酒店在首尔站附近</td></tr>
+        <tr><td><b>机场大巴</b><br><span class="sub">6001 / 6002 等，需先买票</span></td><td class="num">约 ₩16,000–17,000</td><td>60–90 分钟，视路况</td><td>酒店离地铁远、行李多不想换乘</td></tr>
+        <tr><td><b>出租车</b></td><td class="num">约 ₩65,000–90,000<br><span class="sub">+过路费约 ₩7,500</span></td><td>约 60 分钟（不堵车）</td><td>3–4 人同行 / 深夜抵达 / 带老人小孩</td></tr>
+      </table></div>
+      <p class="sub">票价与耗时均为 <b>原攻略参考值</b><span class="badge b-ok">参考</span>，出行前以 AREX 官网（arex.or.kr）/ 机场官网为准。普通车首班约 05:15–05:20、末班约 23:30 后；直达车首班约 06:00、末班约 22:40–22:48，具体看当日时刻表 <span class="badge b-wait">待核实</span>。</p>
+
+      <h3>在机场怎么打车</h3>
+      <ul class="ul">
+        <li><b>在哪上车：</b>出到达大厅到 1 层路边，T1 是 <b>5C / 6C / 6D</b> 站台，T2 是 <b>7C</b> 站台，跟着「Taxi」排出租车。</li>
+        <li><b>车费：</b>首尔中型出租车起步价 <b>₩4,800</b>（前 1.6 公里），之后每 131 米 +₩100；到市区一般 ₩65,000–90,000（含过路费）。<span class="badge b-ok">参考</span></li>
+        <li><b>夜间加价：</b>22:00–23:00 和 02:00–04:00 加 20%，<b>23:00–02:00 加 40%</b>。<span class="badge b-ok">参考</span></li>
+        <li><b>车型别坐错：</b>普通出租车（橙/银色，打表）最划算；模范出租车黑色，起步 ₩7,000；国际出租车橙色，固定价、司机可讲英语，起步 ₩8,000，需提前预约。</li>
+        <li><b>用 App 更省心：</b>下载 <b>Kakao T</b>（有英文界面，下单前显示预估车费，可绑海外信用卡）；国际游客也可用 <b>k.ride</b>。深夜机场排队乱，App 叫车更稳。</li>
+        <li><b>避坑：</b>主动问「去哪、多少钱」的面包车不要上，写着「호출 / Call Van」的不是正规出租车，没有计价器；一定打表、下车拿小票，刷卡或 T-money 都能付。</li>
+      </ul>
+
+      <h3>手机卡 · 交通卡 · 换钱（都在 1 层到达大厅）</h3>
+      <ul class="ul">
+        <li><b>实体 SIM 卡：</b>KT / SK Telecom / LG U+ 柜台在 1 层到达大厅（部分在 B1），营业约 <b>06:00–22:00</b>；拿护照现场买，店员帮你装好、测网。3 天游客卡大概 ₩20,000–40,000，以柜台当日价为准 <span class="badge b-wait">待核实</span>。</li>
+        <li><b>eSIM：</b>出发前在正规渠道买好，落地开数据漫游即用，比柜台便宜、不用排队；前提是手机支持 eSIM 且没被运营商锁。</li>
+        <li><b>国际漫游：</b>移动 / 联通 / 电信都有韩国日包，短途 3 天够用，最省事（但用不了部分韩国本地 App 验证）。</li>
+        <li><b>T-money 卡：</b>便利店（CU / GS25 / 7-11）买，卡片 <b>₩2,500–4,000</b>；现金充值，先充 <b>₩20,000–30,000</b>，地铁、公交、便利店、很多出租车都能刷。<span class="badge b-ok">参考</span></li>
+        <li><b>换汇：</b>机场汇率一般，只换 <b>₩30,000–50,000</b> 应急（够交通卡 + 一顿饭）；大额到明洞换钱所换更划算。入境大厅有支持外卡的 ATM。</li>
+      </ul>
+
+      <h3>回程出境（别踩时间坑）</h3>
+      <ul class="ul">
+        <li>国际航班建议<strong>提前 3 小时</strong>到机场；晚班机的话市区最晚提前 4 小时出发。</li>
+        <li>有退税商品：先到值机区附近的海关自助退税机 / 柜台确认（部分要查验商品），再托运。</li>
+        <li>顺序：值机托运 → 退税 → 安检 → 出境审查 → 免税店 / 登机口。</li>
+        <li>过了出境审查就出不来了，换钱、买水、给家人报平安都在之前搞定。</li>
+      </ul>
+
+      <h3>小红书参考（点击跳转搜索页）</h3>
+      <div class="links">
+        <a class="lk" target="_blank" rel="noopener" href="https://www.xiaohongshu.com/search_result?keyword=仁川机场%20入境%20流程%20攻略">仁川机场入境流程攻略<small>小红书 ↗</small></a>
+        <a class="lk" target="_blank" rel="noopener" href="https://www.xiaohongshu.com/search_result?keyword=仁川机场%20AREX%20地铁%20怎么坐">仁川机场 AREX 地铁怎么坐<small>小红书 ↗</small></a>
+        <a class="lk" target="_blank" rel="noopener" href="https://www.xiaohongshu.com/search_result?keyword=仁川机场%20电话卡%20T-money%20办理">仁川机场电话卡 / T-money 办理<small>小红书 ↗</small></a>
+        <a class="lk" target="_blank" rel="noopener" href="https://www.xiaohongshu.com/search_result?keyword=首尔%20机场%20打车%20攻略">首尔机场打车攻略<small>小红书 ↗</small></a>
+      </div>
+      <p class="sub" style="margin-top:8px">打开后可能需要登录小红书；也可以直接复制关键词去 App 里搜。</p></details>
+</section>
+
+<!-- ============ P2 行程 ============ -->
+<section class="page" id="p2">
+  <div class="section-heading"><div><span class="eyebrow">SEOUL IN THREE DAYS</span><h1>三天行程</h1><p>沿用原计划的 2027 年 2 月 6 日至 8 日，航班和住宿请按实际预订安排。</p></div></div>
+  <div class="card" style="background:linear-gradient(135deg,#0e8f7e,#12a794);color:#fff;border:none">
+    <h2 style="color:#fff">3 天怎么排：住弘大，古宫 + 老城 + 圣水一网打尽</h2>
+    <p style="margin:6px 0 0;font-size:13.5px;opacity:.92">默认 2/6（周六）上午飞、2/8（周一）晚班机回。全部地铁可达，不绕路、不走回头路；每天附雨天备选。<br>日期与航班以实际购票为准，航班号为参考班次 <span class="badge" style="background:rgba(255,255,255,.2);color:#fff">待核实</span></p>
+  </div>
+
+  <!-- Day 1 -->
+  <div class="card">
+    <div class="day-head"><span class="d">DAY 1</span><h2>青岛 → 仁川 → 弘大</h2></div>
+    <p class="sub">2 月 6 日（周六）· 落地即逛，晚上看弘大街头表演</p>
+    <div class="route"><span class="node">✈️ 青岛胶东</span><span class="ar">→</span><span class="node">🛬 仁川 T1</span><span class="ar">→</span><span class="node">🚄 AREX 普通车</span><span class="ar">→</span><span class="node">🏨 弘大</span></div>
+    <div class="tl">
+      <div class="tl-item"><div class="t">05:50</div><div class="c"><b>到青岛胶东机场，值机托运</b><p>国际航班提前 2.5–3 小时。参考班次：青岛航空 QW939 08:00–10:15（T1）/ 东航 MU2039 08:25–11:00 / 山航 SC4609 08:55–11:20 <span class="badge b-wait">待核实</span>。</p></div></div>
+      <div class="tl-item"><div class="t">08:00</div><div class="c"><b>飞首尔 · 约 1.5 小时</b><p>韩国比中国快 1 小时，落地时间按韩国时间算。飞机上填好入境卡，或提前在手机上填好电子入境卡。</p></div></div>
+      <div class="tl-item"><div class="t">10:15</div><div class="c"><b>入境 + 取行李 + 过海关</b><p>跟着 Arrival 走，外国游客队 → 录指纹拍照 → 取行李 → 无申报走绿色通道。预留 1–1.5 小时。</p></div></div>
+      <div class="tl-item"><div class="t">11:40</div><div class="c"><b>到达大厅办三件事</b><p>① 柜台 / 便利店办 SIM 或确认 eSIM 有网；② 便利店买 T-money 卡充 ₩20,000；③ 换 ₩30,000–50,000 应急现金。</p></div></div>
+      <div class="tl-item"><div class="t">12:15</div><div class="c"><b>B1 坐 AREX 普通车 → 弘大入口</b><p>刷 T-money ₩4,750，约 50 分钟，不用换乘，出站步行到酒店。<span class="badge b-ok">参考</span></p></div></div>
+      <div class="tl-item"><div class="t">13:20</div><div class="c"><b>酒店寄存行李</b><p>入住一般 15:00 后，先寄存轻装出门。建议住弘大入口站 5 分钟步行内。</p></div></div>
+      <div class="tl-item"><div class="t">13:40</div><div class="c"><b>午餐：弘大附近</b><p>烤肉、炸鸡或汤饭，人均约 ₩12,000–25,000。具体店看大众点评 / 小红书实时评分再进 <span class="badge b-wait">待核实</span>。</p></div></div>
+      <div class="tl-item"><div class="t">15:00</div><div class="c"><b>弘大商圈慢慢逛</b><p>步行街、潮牌买手店、咖啡馆、Kakao Friends 旗舰店；逛累了随时回酒店办入住。</p></div></div>
+      <div class="tl-item"><div class="t">18:00</div><div class="c"><b>晚餐：弘大烤肉 / 炸鸡</b><p>人均约 ₩25,000，热门店 18:00 前去不用排太久。</p></div></div>
+      <div class="tl-item"><div class="t">19:30</div><div class="c"><b>弘大街头表演 + 夜景</b><p>周末晚上步行街有街头演出，20:00–21:30 最热闹；便利店买点零食回酒店。</p></div></div>
+      <div class="tl-item"><div class="t">21:30</div><div class="c"><b>回酒店休息</b><p>今日预估花费（不含机票住宿）：约 ₩35,000–45,000 / 人。</p></div></div>
+    </div>
+    <div class="note">☔ <b>雨天备选：</b>下午改逛弘大地下商街（1 号口附近）和咖啡馆，晚上换成弘大室内 live house / 保龄球馆，行程不受影响。</div>
+  </div>
+
+  <!-- Day 2 -->
+  <div class="card">
+    <div class="day-head"><span class="d">DAY 2</span><h2>古宫 · 北村 · 明洞 · 南山塔</h2></div>
+    <p class="sub">2 月 7 日（周日）· 首尔经典一天，全程地铁</p>
+    <div class="route"><span class="node">景福宫</span><span class="ar">→</span><span class="node">北村韩屋村</span><span class="ar">→</span><span class="node">三清洞 / 益善洞</span><span class="ar">→</span><span class="node">明洞</span><span class="ar">→</span><span class="node">N首尔塔</span></div>
+    <div class="tl">
+      <div class="tl-item"><div class="t">08:00</div><div class="c"><b>早餐 + 出门</b><p>便利店或附近汤饭店，08:45 进地铁。</p></div></div>
+      <div class="tl-item"><div class="t">08:45</div><div class="c"><b>地铁：弘大入口 → 忠正路 → 光化门</b><p>2 号线弘大入口站 → 忠正路换 5 号线 → 光化门站，约 20 分钟，₩1,550。<span class="badge b-ok">参考</span></p></div></div>
+      <div class="tl-item"><div class="t">09:15</div><div class="c"><b>景福宫</b><p>门票约 ₩3,000，穿韩服免票 <span class="badge b-wait">待核实</span>。南门进 → 勤政殿 → 庆会楼 → 北门出，约 2 小时；10:00 看守门将换岗 <span class="badge b-wait">待核实</span>。周日开放，周二闭馆。</p></div></div>
+      <div class="tl-item"><div class="t">11:30</div><div class="c"><b>北村韩屋村</b><p>景福宫北门出步行约 10 分钟。白天参观时段约 10:00–17:00，<b>居民区保持安静、不要大声喧哗</b> <span class="badge b-wait">待核实</span>。</p></div></div>
+      <div class="tl-item"><div class="t">12:30</div><div class="c"><b>午餐：三清洞 / 土俗村参鸡汤</b><p>参鸡汤或三清洞简餐，人均约 ₩18,000–25,000。热门店 12:30 后排队，尽量 12:00 前到。</p></div></div>
+      <div class="tl-item"><div class="t">14:00</div><div class="c"><b>三清洞 + 益善洞 咖啡时间</b><p>朝鲜老屋改造的咖啡街，适合避寒喝热饮、拍照。</p></div></div>
+      <div class="tl-item"><div class="t">16:00</div><div class="c"><b>地铁：钟路3街 → 忠武路 → 明洞</b><p>3 号线到忠武路换 4 号线到明洞，约 10 分钟。</p></div></div>
+      <div class="tl-item"><div class="t">16:20</div><div class="c"><b>明洞逛街 + 免税店</b><p>美妆、零食、药妆；免税店带护照，满额可退税。</p></div></div>
+      <div class="tl-item"><div class="t">18:00</div><div class="c"><b>南山缆车 → N首尔塔夜景</b><p>明洞步行到缆车站约 10 分钟；缆车往返约 ₩14,000，观景台约 ₩21,000 <span class="badge b-wait">待核实</span>。周日傍晚排队，留 1 小时。</p></div></div>
+      <div class="tl-item"><div class="t">20:00</div><div class="c"><b>明洞夜市晚餐</b><p>街头小吃 + 部队锅 / 炸鸡，人均约 ₩15,000–20,000。</p></div></div>
+      <div class="tl-item"><div class="t">21:30</div><div class="c"><b>地铁回弘大</b><p>明洞乘 4 号线到东大门历史文化公园，换 2 号线往弘大入口方向，约 20 分钟。今日预估花费：约 ₩60,000–80,000 / 人。</p></div></div>
+    </div>
+    <div class="note">☔ <b>雨天备选：</b>上午景福宫改<strong>国立古宫博物馆</strong>（室内、在景福宫旁），北村改<strong>仁寺洞</strong>室内茶馆，下午照常明洞 + 免税店；N首尔塔观景台在室内，雨天不影响。</div>
+    <div class="note warn">⚠️ <b>留意休馆：</b>景福宫通常周二休馆，遇节假日以官网公告为准。</div>
+  </div>
+
+  <!-- Day 3 -->
+  <div class="card">
+    <div class="day-head"><span class="d">DAY 3</span><h2>圣水洞 → 返程青岛</h2></div>
+    <p class="sub">2 月 8 日（周一）· 上午咖啡街，下午从容去机场</p>
+    <div class="route"><span class="node">圣水洞</span><span class="ar">→</span><span class="node">弘大取行李</span><span class="ar">→</span><span class="node">AREX T1</span><span class="ar">→</span><span class="node">✈️ 青岛</span></div>
+    <div class="tl">
+      <div class="tl-item"><div class="t">08:30</div><div class="c"><b>早餐 + 退房寄存行李</b><p>行李寄在前台，下午回来取。</p></div></div>
+      <div class="tl-item"><div class="t">09:30</div><div class="c"><b>地铁：弘大入口 → 圣水（2 号线直达）</b><p>2 号线不用换乘，约 30 分钟，₩1,550，出站就是咖啡街。</p></div></div>
+      <div class="tl-item"><div class="t">10:00</div><div class="c"><b>圣水洞咖啡街 + 买手店</b><p>改造厂房咖啡馆、快闪店、延武场风格街区；部分店周一休息，以 Naver Map 当天营业状态为准 <span class="badge b-wait">待核实</span>。</p></div></div>
+      <div class="tl-item"><div class="t">12:30</div><div class="c"><b>午餐：圣水洞 / 建大</b><p>人均约 ₩15,000–25,000，吃完 14:00 前返程。</p></div></div>
+      <div class="tl-item"><div class="t">14:00</div><div class="c"><b>地铁回弘大取行李</b><p>2 号线圣水 → 弘大入口，约 30 分钟。</p></div></div>
+      <div class="tl-item"><div class="t">15:10</div><div class="c"><b>AREX 普通车 → 仁川 T1</b><p>弘大入口上车约 50 分钟，₩4,750，约 16:10 到 T1。</p></div></div>
+      <div class="tl-item"><div class="t">16:20</div><div class="c"><b>值机托运 + 退税</b><p>有退税商品先到自助退税机 / 海关柜台，再托运。</p></div></div>
+      <div class="tl-item"><div class="t">17:30</div><div class="c"><b>安检 + 出境审查</b><p>之后就是免税店和登机口，提前 40 分钟到口。</p></div></div>
+      <div class="tl-item"><div class="t">20:20</div><div class="c"><b>起飞回青岛</b><p>参考班次：山航 SC4616 20:20–20:55 <span class="badge b-wait">待核实</span>。如买到 16:40（MU560）或更早的航班，市区请相应提前 3–4 小时出发。今日预估花费：约 ₩30,000 / 人。</p></div></div>
+    </div>
+    <div class="note">☔ <b>雨天备选：</b>圣水洞改<strong>东大门 DDP 设计广场</strong>（室内）或 COEX 星空图书馆，地铁 2 号线都顺路。</div>
+  </div>
+
+  <div class="card">
+    <h2>住宿怎么选</h2>
+    <div class="tw"><table>
+      <tr><th>片区</th><th>优点</th><th>适合</th></tr>
+      <tr><td><b>弘大（推荐）</b></td><td>AREX 普通车直达不换乘；晚上热闹、吃饭方便；酒店性价比高</td><td>本次默认，机场往返最省心</td></tr>
+      <tr><td><b>明洞 / 首尔站</b></td><td>离景福宫、南山塔近；购物方便</td><td>想把经典景点走透、不介意房价略高</td></tr>
+      <tr><td><b>东大门 / 圣水</b></td><td>新酒店多、夜生活丰富</td><td>二刷首尔、追潮流店铺</td></tr>
+    </table></div>
+    <p class="sub" style="margin-top:6px">通用建议：住<strong>地铁站步行 5 分钟内</strong>的连锁中端酒店；春节房价会上浮，<strong>越早订越好</strong>，优先可免费取消的房型。</p>
+  </div>
+</section>
+
+<!-- ============ P3 记账 ============ -->
+<section class="page" id="p3">
+  <div class="section-heading"><div><span class="eyebrow">TRAVEL EXPENSES</span><h1>旅行账本</h1><p>记下路上的每一笔，支持人民币、韩元和收据照片。</p></div></div>
+
+  <!-- 汇率换算 -->
+  <div class="card fx-card">
+    <div class="fx-head">
+      <h2>💱 汇率换算</h2>
+      <span class="fx-live">自动获取实时价</span>
+    </div>
+    <div class="conv">
+      <div class="cbox">
+        <label>韩元 KRW · ₩</label>
+        <input id="krwIn" type="number" inputmode="decimal" min="0" step="any" placeholder="输入韩元，如 10000">
+      </div>
+      <div class="ceq">≈</div>
+      <div class="cbox">
+        <label>人民币 CNY · ¥</label>
+        <input id="cnyIn" type="number" inputmode="decimal" min="0" step="any" placeholder="输入人民币，如 500">
+      </div>
+    </div>
+    <div class="quick" id="quickChips">
+      <button type="button" data-k="1000">₩1,000</button>
+      <button type="button" data-k="5000">₩5,000</button>
+      <button type="button" data-k="10000">₩10,000</button>
+      <button type="button" data-k="30000">₩30,000</button>
+      <button type="button" data-k="50000">₩50,000</button>
+      <button type="button" data-k="100000">₩100,000</button>
+    </div>
+    <div class="rate-bar" id="rateBar"><span>正在获取实时汇率…</span></div>
+  </div>
+
+  <!-- 机票（自己填） -->
+  <div class="card flight-card">
+    <div class="flight-row">
+      <div class="fl-ico">✈️</div>
+      <div class="fl-in">
+        <label for="bFlight">往返机票（¥ / 人，自己填）</label>
+        <input id="bFlight" type="number" min="0" step="0.01" inputmode="decimal" placeholder="按实际买到的价格填，如 2200">
+      </div>
+    </div>
+    <div class="fl-out" id="bOut"></div>
+  </div>
+
+  <!-- 记一笔 -->
+  <div class="card entry-card">
+    <div class="entry-head">
+      <h2>📝 记一笔</h2>
+      <div class="dchips" id="dateChips">
+        <button type="button" data-d="行前">行前</button>
+        <button type="button" data-d="2.6" class="on">2.6</button>
+        <button type="button" data-d="2.7">2.7</button>
+        <button type="button" data-d="2.8">2.8</button>
+      </div>
+    </div>
+
+    <p class="c-label">类别</p>
+    <div class="cat-grid" id="catGrid"></div>
+
+    <p class="c-label">具体项目</p>
+    <div class="sel-wrap"><select id="fItem" aria-label="具体项目"></select></div>
+
+    <p class="c-label">金额</p>
+    <div class="amt-row">
+      <div class="cur-seg" id="curSeg">
+        <button type="button" data-cur="KRW" class="on">₩ 韩元</button>
+        <button type="button" data-cur="CNY">¥ 人民币</button>
+      </div>
+      <input id="fAmt" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0" aria-label="金额">
+    </div>
+    <div class="amt-hint" id="amtHint"></div>
+
+    <p class="c-label" id="nameLabel">饭店名</p>
+    <input id="fName" class="txt" type="text" placeholder="选填，如：土俗村参鸡汤" maxlength="40">
+
+    <div class="photo-row" id="photoRow">
+      <label class="upbtn" for="fPhoto">
+        <span class="upico">📷</span>
+        <span><b>添加照片</b><small>菜单 / 菜品 / 门票 / 车票 / 小票都行，自动压缩</small></span>
+      </label>
+      <input type="file" id="fPhoto" accept="image/*" hidden>
+      <div class="pv" id="pvWrap" style="display:none"><img id="pvImg" alt="预览"><button type="button" id="pvDel">移除</button></div>
+    </div>
+
+    <button class="btn add-btn" id="addBtn">✓ 记下这笔</button>
+    <p class="hintline">记录会自动保存。设备之间的同步状态可在「保存与备份」查看。</p>
+  </div>
+
+  <!-- 花销汇总 hero -->
+  <div class="hero">
+    <div class="sh-top">
+      <span class="sh-label">总支出 · 人民币</span>
+      <label class="sh-people">同行 <input id="people" type="number" min="1" step="1" value="1"> 人</label>
+    </div>
+    <div class="sh-total" id="sTotal">¥0</div>
+    <div class="sh-sub" id="sKrw">≈ 韩元 ₩0</div>
+    <div class="sh-stats">
+      <div><span>人均</span><b id="sAvg">¥0</b></div>
+      <div><span>笔数</span><b id="sCnt">0</b></div>
+      <div><span>类别</span><b id="sCats">0</b></div>
+    </div>
+  </div>
+
+  <!-- 每笔明细 -->
+  <div class="card list-card">
+    <div class="list-head">
+      <h3>每笔明细</h3>
+      <button class="btn ghost sm" id="clearBtn">清空账本</button>
+    </div>
+    <div id="expList"><div class="empty">还没有记录，上面记第一笔吧。</div></div>
+  </div>
+
+  <!-- 按类别汇总（放在最后） -->
+  <div class="card">
+    <h2>🧾 按类别汇总</h2>
+    <p class="sub">每个类别花了多少、占多少比例。</p>
+    <div class="donut-wrap">
+      <div class="donut" id="donut"><div class="dc"><span>总计</span><b id="dcTotal">¥0</b></div></div>
+      <div class="dlegend" id="catLegend"></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="page" id="p4">
+  <div class="section-heading"><div><span class="eyebrow">PLACES IN SEOUL</span><h1>沿途景点</h1><p>从韩屋小巷到南山夜景，挑几个想慢慢逛的地方。</p></div></div>
+  <div class="place-grid" id="placeGrid"></div>
+</section>
+<section class="page" id="p5">
+  <div class="section-heading"><div><span class="eyebrow">POSTCARDS FROM SEOUL</span><h1>我的旅行手记</h1><p>今天看到什么、在哪里吃饭、有什么想记住的，都可以写在这里。</p></div><button type="button" class="btn" id="newNote">＋ 写手记</button></div>
+  <div id="journalList" class="journal-list"></div>
+</section>
+
+<div class="lb" id="lb"><img id="lbImg" alt="照片"><span>点击任意处关闭</span></div>
+
+</main>
+<footer class="site-foot">SEOUL TRAVEL JOURNAL <span>·</span> 青岛 → 首尔<br><small>行程日期为计划。机场、票价、入境政策与营业时间请以官方当日公告为准。</small></footer>
+<dialog id="dataDialog" aria-labelledby="dataTitle">
+  <div class="dialog-heading"><h2 id="dataTitle">保存与备份</h2><button type="button" class="icon-close" data-close="dataDialog" aria-label="关闭">×</button></div>
+  <p id="syncStatus" role="status">记录保存在当前浏览器。</p>
+  <div id="syncOptions" class="dialog-actions"><button class="btn ghost" type="button" id="syncNow" hidden>立即同步</button><button class="btn ghost" type="button" id="exportData">导出备份</button><label class="btn ghost file-label">导入备份<input type="file" id="importData" accept=".json,application/json"></label></div>
+  <div id="syncConflict" hidden><p>手机和服务器都有新内容。先导出当前设备的备份，再选择要保留的版本。</p><div class="dialog-actions"><button class="btn ghost" type="button" id="keepRemote">载入服务器版本</button><button class="btn" type="button" id="keepLocal">用本机版本覆盖服务器</button></div></div>
+  <p class="sub">在手机浏览器里打开网页，可使用浏览器菜单里的「添加到主屏幕」。更换设备或清理浏览器前，建议保留一份备份。</p>
+</dialog>
+<dialog id="noteDialog" aria-labelledby="noteHeading">
+  <div class="dialog-heading"><h2 id="noteHeading">写一篇手记</h2><button type="button" class="icon-close" data-close="noteDialog" aria-label="关闭">×</button></div>
+  <form id="noteForm">
+    <label>日期<input class="txt" type="date" id="noteDate" required></label>
+    <label>标题<input class="txt" id="noteTitle" maxlength="80" required placeholder="比如：弘大的第一顿饭"></label>
+    <label>内容<textarea class="txt" id="noteBody" maxlength="3000" rows="5" placeholder="今天想记下……"></textarea></label>
+    <label class="file-label btn ghost">选一张照片<input type="file" id="notePhoto" accept="image/*"></label>
+    <div id="notePreview" hidden><img alt="选中的手记照片"><button class="btn ghost" type="button" id="removeNotePhoto">移除照片</button></div>
+    <div class="dialog-actions"><button class="btn" id="saveNote" type="submit">保存手记</button><button class="btn ghost" data-close="noteDialog" type="button">取消</button></div>
+  </form>
+</dialog>
+<script src="journal-core.js"></script>
+<script src="journal-ui.js"></script>
+
+<script>
+(function(){
+  var state = window.SeoulTrip.state;
+  function save(){ return window.SeoulTrip.save(); }
+  document.getElementById('subTabs').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-s]'); if(!b) return;
+    this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b));});
+    document.querySelectorAll('.subpage').forEach(function(panel){panel.classList.toggle('on',panel.id===b.dataset.s);});
+  });
+
+  /* ---------- checklist ---------- */
+  var CHECK = [
+    {g:'📄 证件与签证', note:'缺一不可，最先办', items:[
+      {t:'护照：有效期 ≥ 6 个月，至少 2 页空白页'},
+      {t:'韩国签证（个人旅游 C-3）', n:'个人自由行需签证，预留 2–4 周；3 人以上指定旅行社团体免签延至 2027-12-31，需以领馆/代办社确认为准', tag:'im'},
+      {t:'签证页 / 护照首页 拍照 + 打印 1 份'},
+      {t:'往返机票行程单（打印或离线保存）', n:'入境官可能要看回程机票'},
+      {t:'酒店预订单 + 韩文/英文地址 + 电话', n:'入境卡和入境审查会用到'},
+      {t:'电子入境卡 e-Arrival Card（免费）', n:'抵达前 3 天内在 www.e-arrivalcard.go.kr 填写，官方唯一网站', tag:'ok'},
+      {t:'身份证（国内段交通住宿用）'},
+      {t:'境外旅游保险（含医疗 + 航班延误）'},
+      {t:'护照 / 签证 / 保单 拍照发家人 + 存云端'},
+      {t:'行程单离线版（本页面截图或存 PDF）'},
+      {t:'紧急联系人：酒店电话 + 1330 旅游热线'}
+    ]},
+    {g:'✈️ 机票 · 酒店 · 预约', note:'春节高峰越早越好', items:[
+      {t:'订往返机票：去程 2/6 早班、回程 2/8 晚班', n:'春节机票越早越便宜，先锁往返再锁住宿'},
+      {t:'在线值机选座（一般起飞前 24–48h 开放）', tag:'wait'},
+      {t:'订酒店 2 晚：弘大 / 明洞 地铁口 5 分钟内'},
+      {t:'看清取消政策（春节多为不可退房）'},
+      {t:'预约韩服体验（景福宫穿韩服免门票，可选）', tag:'wait'},
+      {t:'预约 N首尔塔观景台 / 缆车（周末晚间排队，可选）', tag:'wait'},
+      {t:'确认酒店入住时间（一般 15:00 后）和行李寄存'},
+      {t:'确认仁川到达航站楼 T1 / T2', n:'T2 多为大韩、达美、法航等；买票时看行程单'}
+    ]},
+    {g:'💳 支付 · 现金', note:'刷卡为主，现金为辅', items:[
+      {t:'信用卡（Visa / Mastercard 最稳）'},
+      {t:'开通境外支付 + 手机银行 / 短信通知'},
+      {t:'换韩元：机场只换 3–5 万应急', n:'明洞换钱所汇率更好', tag:'wait'},
+      {t:'预算现金约 ₩100,000–150,000（小吃摊 / 充值 / 小店）'},
+      {t:'支付宝 / 微信：部分便利店免税店可用，别依赖', tag:'wait'},
+      {t:'下载免税店 / 退税 App（可选）'},
+      {t:'准备零钱包（硬币多）'}
+    ]},
+    {g:'📱 通讯 · 网络 · 电', note:'落地第一件事是有网', items:[
+      {t:'开通国际漫游（移动 / 联通 / 电信日包）', tag:'wait'},
+      {t:'或买韩国 eSIM（出发前装好，落地即用）', tag:'wait'},
+      {t:'或到仁川机场 1F 柜台买实体 SIM（KT/SK/LG U+ 约 06:00–22:00）', tag:'ok'},
+      {t:'手机装 Naver Map / KakaoMap（谷歌地图不好用）', tag:'ok'},
+      {t:'手机装 Papago 翻译'},
+      {t:'存酒店韩文地址 + 机场路线离线截图'},
+      {t:'充电宝（≤100Wh，随身不托运）'},
+      {t:'韩国转换插头（德标两圆脚，220V）'},
+      {t:'充电线 + 多口充电头'},
+      {t:'确认手机支持 eSIM 且已解锁（如用 eSIM）'}
+    ]},
+    {g:'🧥 衣物 · 随身 · 药品', note:'2 月首尔 -5℃ 到 4℃，保暖第一', items:[
+      {t:'羽绒服 / 厚外套', tag:'wait'},
+      {t:'保暖内衣 + 厚袜子'},
+      {t:'围巾、手套、帽子'},
+      {t:'防滑保暖鞋（路面可能结冰）'},
+      {t:'暖宝宝'},
+      {t:'折叠伞'},
+      {t:'洗漱用品（牙刷牙膏酒店常不提供）', tag:'wait'},
+      {t:'常用药：感冒 / 肠胃 / 退烧 / 创可贴'},
+      {t:'保温杯'},
+      {t:'备用眼镜 / 隐形眼镜'},
+      {t:'少量零食（飞机上 / 深夜）'}
+    ]},
+    {g:'⏰ 出发前 1–3 天', note:'临门一脚', items:[
+      {t:'核对三件套：护照 + 签证 + 机票'},
+      {t:'在线值机，截图登机牌'},
+      {t:'提交 e-Arrival Card（抵达前 3 天内）', tag:'ok'},
+      {t:'查首尔天气，调整穿衣'},
+      {t:'确认去青岛胶东机场的交通（地铁 8 号线 / 机场大巴 / 打车）'},
+      {t:'提前 2.5–3 小时到胶东机场（国际线）'},
+      {t:'手机存离线地图 + 行程 + 酒店订单'},
+      {t:'给家人发行程，约好每天报平安'},
+      {t:'手机、充电宝充满电'},
+      {t:'记好回程航班时间，倒推市区出发时间'},
+      {t:'列好购物 / 退税清单（满额可退税）', tag:'wait'}
+    ]}
+  ];
+  function tagHtml(t){
+    if(t==='ok') return '<span class="badge b-ok">参考</span>';
+    if(t==='wait') return '<span class="badge b-wait">待核实</span>';
+    if(t==='imp') return '<span class="badge b-imp">必看</span>';
+    return '';
+  }
+  function renderChecklist(){
+    var host = document.getElementById('ckList'); var html = ''; var total = 0, done = 0;
+    CHECK.forEach(function(g, gi){
+      html += '<div class="ck-group"><h4>'+g.g+' <em>'+g.note+'</em></h4>';
+      g.items.forEach(function(it, ii){
+        var id = 'c'+gi+'-'+ii; total++;
+        var on = !!state.checks[id]; if(on) done++;
+        html += '<label class="ck'+(on?' done':'')+'" for="'+id+'">'
+          + '<input type="checkbox" id="'+id+'" data-id="'+id+'"'+(on?' checked':'')+'>'
+          + '<span class="tx">'+it.t+(it.tag?' '+tagHtml(it.tag):'')+(it.n?'<span class="nt">'+it.n+'</span>':'')+'</span></label>';
+      });
+      html += '</div>';
+    });
+    host.innerHTML = html;
+    var pct = total ? Math.round(done/total*100) : 0;
+    document.getElementById('ckBar').style.width = pct+'%';
+    document.getElementById('ckTxt').textContent = done + ' / ' + total + '（' + pct + '%）';
+    host.querySelectorAll('input[type=checkbox]').forEach(function(cb){
+      cb.addEventListener('change', function(){
+        var id = cb.getAttribute('data-id');
+        if(cb.checked) state.checks[id] = 1; else delete state.checks[id];
+        cb.closest('.ck').classList.toggle('done', cb.checked);
+        save(); updateProgress();
+      });
+    });
+    function updateProgress(){
+      var t=0,d=0;
+      for(var k in state.checks){ if(state.checks[k]) d++; }
+      t = total;
+      var p = t ? Math.round(d/t*100) : 0;
+      document.getElementById('ckBar').style.width = p+'%';
+      document.getElementById('ckTxt').textContent = d + ' / ' + t + '（' + p + '%）';
+    }
+  }
+  renderChecklist();
+  document.getElementById('ckReset').addEventListener('click', function(){
+    if(!confirm('确定清空所有勾选？')) return;
+    state.checks = {}; save(); renderChecklist();
+  });
+
+  /* ---------- ledger v3 ---------- */
+  var CATS = {
+    '机票': {icon:'✈️', color:'#3b82f6', bg:'#e8f1fe', items:['去程机票','回程机票','改签 / 退票','行李额 / 选座','机建燃油']},
+    '交通': {icon:'🚇', color:'#f59e0b', bg:'#fef2df', items:['AREX 机场快线','地铁 / 公交','出租车','T-money 购卡 / 充值','机场大巴','KTX / 城际']},
+    '门票': {icon:'🎫', color:'#10b981', bg:'#e1f7ee', items:['景福宫','N首尔塔 / 缆车','韩服体验','展览 / 演出','其他门票']},
+    '餐饮': {icon:'🍜', color:'#ef4444', bg:'#fdeaea', items:['正餐','小吃 / 街头','咖啡 / 甜品','便利店','酒水 / 饮料']},
+    '购物': {icon:'🛍️', color:'#a855f7', bg:'#f2e9fe', items:['美妆护肤','服装 / 鞋包','零食 / 伴手礼','免税店','其他购物']},
+    '其他': {icon:'📦', color:'#64748b', bg:'#edf1f5', items:['电话卡 / eSIM','行李寄存','旅游保险','药品','其他']}
+  };
+  var CAT_NAMES = Object.keys(CATS);
+  var FALLBACK_CAT = {icon:'📦', color:'#64748b', bg:'#edf1f5'};
+  var DATE_LABEL = {'行前':'行前准备', '2.6':'2月6日 · 周六', '2.7':'2月7日 · 周日', '2.8':'2月8日 · 周一'};
+  var DATE_ORDER = ['行前','2.6','2.7','2.8'];
+
+  function $(id){ return document.getElementById(id); }
+  function fmtNum(n){ var r = Math.round(n*100)/100; var isInt = Math.abs(r - Math.round(r)) < 1e-9; return r.toLocaleString('zh-CN',{minimumFractionDigits: isInt ? 0 : 2, maximumFractionDigits: 2}); }
+  function fmt(n){ return '¥' + fmtNum(n); }
+  function toCNY(amt, cur){ return cur === 'KRW' ? amt / (state.rate||193) : amt; }
+  function escapeHtml(s){ return String(s).replace(/[&<>"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; }); }
+
+  /* --- 实时汇率（自动获取，不用手填） --- */
+  var FX_FALLBACK = 193;
+  var FX_APIS = [
+    {name:'Frankfurter / 欧洲央行', url:'https://api.frankfurter.app/latest?from=CNY&to=KRW', pick:function(j){ return j && j.rates && j.rates.KRW; }},
+    {name:'ExchangeRate-API', url:'https://open.er-api.com/v6/latest/CNY', pick:function(j){ return j && j.rates && j.rates.KRW; }},
+    {name:'currency-api', url:'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/cny.json', pick:function(j){ return j && j.cny && j.cny.krw; }}
+  ];
+  var krwIn = $('krwIn'), cnyIn = $('cnyIn'), fxBar = $('rateBar'), fxLoading = false;
+  function pad2(n){ return n < 10 ? '0'+n : ''+n; }
+  function fxTimeText(ts){ var d = new Date(ts); return (d.getMonth()+1)+'/'+d.getDate()+' '+pad2(d.getHours())+':'+pad2(d.getMinutes()); }
+  function recalcFromKrw(){
+    var v = parseFloat(krwIn.value);
+    if(krwIn.value === '' || isNaN(v)){ cnyIn.value = ''; return; }
+    cnyIn.value = Math.round(v/(state.rate||FX_FALLBACK)*100)/100;
+  }
+  function renderFxBar(status){
+    var r = state.rate || FX_FALLBACK;
+    if(status === 'loading' && !(state.fx && state.fx.rate)){
+      fxBar.className = 'rate-bar';
+      fxBar.innerHTML = '<span>正在获取当天实时汇率…</span>';
+      return;
+    }
+    if(state.fx && state.fx.rate){
+      fxBar.className = 'rate-bar' + (status === 'err' ? ' err' : '');
+      var extra = status === 'err' ? '（刷新失败，暂用上次结果）' : '';
+      fxBar.innerHTML = '<span>当天实时汇率：<b>1 元 ≈ ' + state.fx.rate + ' 韩元</b>　₩10,000 ≈ ¥' + (10000/state.fx.rate).toFixed(2)
+        + '<br><small>' + fxTimeText(state.fx.ts) + ' 更新 · 来源：' + escapeHtml(state.fx.src||'公开汇率接口') + extra + '</small></span>'
+        + '<button type="button" class="fx-btn" id="fxBtn">↻ 刷新</button>';
+    } else {
+      fxBar.className = 'rate-bar err';
+      fxBar.innerHTML = '<span>实时汇率暂时没取到（可能没联网），先用参考值 <b>1 元 ≈ ' + FX_FALLBACK + ' 韩元</b>。</span>'
+        + '<button type="button" class="fx-btn" id="fxBtn">↻ 重试</button>';
+    }
+    var nb = $('fxBtn');
+    if(nb) nb.addEventListener('click', function(){ loadFx(true); });
+  }
+  function fetchJson(url, ms){
+    return new Promise(function(resolve, reject){
+      var done = false;
+      var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var timer = setTimeout(function(){ done = true; if(ctrl){ try{ ctrl.abort(); }catch(e){} } reject(new Error('timeout')); }, ms);
+      fetch(url, {signal: ctrl ? ctrl.signal : undefined, cache:'no-store'}).then(function(r){
+        if(!r.ok) throw new Error('http ' + r.status);
+        return r.json();
+      }).then(function(j){
+        if(done) return; done = true; clearTimeout(timer); resolve(j);
+      }).catch(function(e){
+        if(done) return; done = true; clearTimeout(timer); reject(e);
+      });
+    });
+  }
+  function loadFx(force){
+    if(fxLoading) return;
+    var fresh = state.fx && state.fx.rate && (Date.now() - state.fx.ts < 30*60*1000);
+    if(!force && fresh){ renderFxBar('ok'); return; }
+    fxLoading = true;
+    if(!state.fx) renderFxBar('loading');
+    var i = 0;
+    function tryNext(){
+      if(i >= FX_APIS.length){
+        fxLoading = false;
+        renderFxBar(state.fx && state.fx.rate ? 'err' : 'fail');
+        if(!(state.fx && state.fx.rate)){ state.rate = FX_FALLBACK; applyRate(); }
+        return;
+      }
+      var src = FX_APIS[i++];
+      fetchJson(src.url, 4000).then(function(j){
+        var v = parseFloat(src.pick(j));
+        if(!(v > 0)) throw new Error('bad rate');
+        state.fx = {rate: Math.round(v*100)/100, ts: Date.now(), src: src.name};
+        state.rate = state.fx.rate;
+        fxLoading = false;
+        window.SeoulTrip.saveRate();
+        applyRate();
+        renderFxBar('ok');
+      }).catch(function(){ if(fxLoading) tryNext(); });
+    }
+    tryNext();
+  }
+  function applyRate(){ recalcFromKrw(); updateAmtHint(); renderLedger(); }
+  krwIn.addEventListener('input', recalcFromKrw);
+  cnyIn.addEventListener('input', function(){
+    var v = parseFloat(cnyIn.value);
+    if(cnyIn.value === '' || isNaN(v)){ krwIn.value = ''; return; }
+    krwIn.value = Math.round(v*(state.rate||FX_FALLBACK));
+  });
+  $('quickChips').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    krwIn.value = b.getAttribute('data-k');
+    recalcFromKrw();
+  });
+
+  /* --- 机票（自己填，按每人往返） --- */
+  var bFlight = $('bFlight'), bOut = $('bOut');
+  bFlight.value = state.budget.flight != null ? state.budget.flight : '';
+  function updateBudget(){
+    var f = parseFloat(bFlight.value);
+    var hasF = !isNaN(f) && f > 0;
+    if(hasF){
+      bOut.innerHTML = '已填往返机票 <b>' + fmt(f) + ' / 人</b>。这笔不计入下方账本总额；想把它算进总支出，在「记一笔」里选「机票」类别记一笔就行。';
+    } else {
+      bOut.innerHTML = '还没填，填上后在这里显示。';
+    }
+  }
+  bFlight.addEventListener('input', function(){ state.budget.flight = bFlight.value; save(); updateBudget(); });
+
+  /* --- 记一笔 --- */
+  var fItem = $('fItem'), fName = $('fName'), fAmt = $('fAmt'), fPhoto = $('fPhoto');
+  var pvWrap = $('pvWrap'), pvImg = $('pvImg'), pvDel = $('pvDel');
+  var catGrid = $('catGrid'), dateChips = $('dateChips'), curSeg = $('curSeg');
+  var amtHint = $('amtHint'), nameLabel = $('nameLabel');
+  var curCat = '餐饮', curCur = 'KRW', curDate = '2.6', pendingPhoto = null;
+
+  catGrid.innerHTML = CAT_NAMES.map(function(c){
+    var m = CATS[c];
+    return '<button type="button" class="cat-tile' + (c === curCat ? ' on' : '') + '" data-c="' + c + '" style="--c:' + m.color + ';--cbg:' + m.bg + '">'
+      + '<span class="ct-ico"><i>' + m.icon + '</i></span><span class="ct-name">' + c + '</span></button>';
+  }).join('');
+  catGrid.addEventListener('click', function(e){
+    var b = e.target.closest('.cat-tile'); if(!b) return;
+    curCat = b.getAttribute('data-c');
+    var tiles = catGrid.querySelectorAll('.cat-tile');
+    for(var i=0;i<tiles.length;i++) tiles[i].classList.toggle('on', tiles[i] === b);
+    fillItems();
+  });
+  dateChips.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    curDate = b.getAttribute('data-d');
+    var btns = dateChips.querySelectorAll('button');
+    for(var i=0;i<btns.length;i++) btns[i].classList.toggle('on', btns[i] === b);
+  });
+  curSeg.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    curCur = b.getAttribute('data-cur');
+    var btns = curSeg.querySelectorAll('button');
+    for(var i=0;i<btns.length;i++) btns[i].classList.toggle('on', btns[i] === b);
+    updateAmtHint();
+  });
+  function fillItems(){
+    var meta = CATS[curCat];
+    fItem.innerHTML = meta.items.map(function(x){ return '<option>' + x + '</option>'; }).join('');
+    if(curCat === '餐饮'){ nameLabel.textContent = '饭店名'; fName.placeholder = '选填，如：土俗村参鸡汤'; }
+    else if(curCat === '机票'){ nameLabel.textContent = '备注'; fName.placeholder = '选填，如：青岛 ✈ 仁川 2/6'; }
+    else { nameLabel.textContent = '备注'; fName.placeholder = '选填，如：弘大 → 明洞'; }
+  }
+  function updateAmtHint(){
+    var v = parseFloat(fAmt.value), r = state.rate || FX_FALLBACK;
+    if(fAmt.value === '' || isNaN(v)){
+      amtHint.textContent = curCur === 'KRW' ? '输入韩元，按实时汇率自动折算成人民币' : '输入人民币，按实时汇率自动折算成韩元';
+      return;
+    }
+    if(curCur === 'KRW') amtHint.textContent = '≈ ' + fmt(v / r) + '（1 元 ≈ ' + r + ' 韩元）';
+    else amtHint.textContent = '≈ ₩' + Math.round(v * r).toLocaleString('en-US');
+  }
+  fAmt.addEventListener('input', updateAmtHint);
+
+  function clearPendingPhoto(){ pendingPhoto = null; pvWrap.style.display = 'none'; pvImg.src = ''; fPhoto.value = ''; }
+  pvDel.addEventListener('click', clearPendingPhoto);
+  function compressImage(file, cb){
+    var reader = new FileReader();
+    reader.onload = function(e){
+      var img = new Image();
+      img.onload = function(){
+        var max = 560, w = img.width, h = img.height;
+        if(w > h && w > max){ h = Math.round(h*max/w); w = max; }
+        else if(h >= w && h > max){ w = Math.round(w*max/h); h = max; }
+        try{
+          var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+          cv.getContext('2d').drawImage(img, 0, 0, w, h);
+          cb(cv.toDataURL('image/jpeg', 0.66));
+        }catch(err){ cb(null); }
+      };
+      img.onerror = function(){ cb(null); };
+      img.src = e.target.result;
+    };
+    reader.onerror = function(){ cb(null); };
+    reader.readAsDataURL(file);
+  }
+  fPhoto.addEventListener('change', function(){
+    var file = fPhoto.files && fPhoto.files[0];
+    if(!file) return;
+    if(!/^image\//.test(file.type)){ alert('请选择图片文件'); fPhoto.value = ''; return; }
+    compressImage(file, function(data){
+      fPhoto.value = '';
+      if(!data){ alert('这张图片读取失败，换一张试试'); return; }
+      pendingPhoto = data; pvImg.src = data; pvWrap.style.display = 'flex';
+    });
+  });
+
+  /* toast */
+  var toastEl = document.createElement('div'); toastEl.className = 'toast'; document.body.appendChild(toastEl);
+  var toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg; toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('on'); }, 1500);
+  }
+
+  function addEntry(){
+    var amt = parseFloat(fAmt.value);
+    if(!(amt > 0)){ alert('金额要大于 0'); fAmt.focus(); return; }
+    var entry = {
+      id: Date.now() + '' + Math.floor(Math.random()*1000),
+      d: curDate, c: curCat, item: fItem.value,
+      n: fName.value.trim(), a: amt, cur: curCur,
+      photo: pendingPhoto || null
+    };
+    state.ledger.push(entry);
+    if(!save()){
+      state.ledger.pop();
+      alert('保存失败：浏览器本地空间不够了（照片比较占地方）。请先删掉几条带照片的记录，或换一张小一点的图。');
+      return;
+    }
+    fAmt.value = ''; fName.value = '';
+    clearPendingPhoto();
+    updateAmtHint();
+    renderLedger();
+    showToast('已记下 · ' + (CATS[curCat] ? CATS[curCat].icon + ' ' + curCat : curCat));
+    fAmt.focus();
+  }
+  $('addBtn').addEventListener('click', addEntry);
+  $('clearBtn').addEventListener('click', function(){
+    if(!state.ledger.length) return;
+    if(!confirm('确定清空全部记账？此操作不可恢复。')) return;
+    state.ledger = []; save(); renderLedger();
+  });
+  var peopleEl = $('people');
+  peopleEl.value = state.people;
+  peopleEl.addEventListener('input', function(){
+    state.people = Math.max(1, parseInt(peopleEl.value,10)||1);
+    save(); renderLedger();
+  });
+
+  /* --- 汇总渲染 --- */
+  function renderLedger(){
+    var list = state.ledger, total = 0, byCat = {};
+    CAT_NAMES.forEach(function(c){ byCat[c] = {amt:0, n:0}; });
+    list.forEach(function(it){
+      var v = toCNY(Number(it.a)||0, it.cur);
+      total += v;
+      if(!byCat[it.c]) byCat[it.c] = {amt:0, n:0};
+      byCat[it.c].amt += v; byCat[it.c].n++;
+    });
+    var people = Math.max(1, state.people||1);
+    var usedCats = 0; CAT_NAMES.forEach(function(c){ if(byCat[c].n > 0) usedCats++; });
+    $('sTotal').textContent = fmt(total);
+    $('sAvg').textContent = fmt(total/people);
+    $('sCnt').textContent = list.length;
+    $('sCats').textContent = usedCats;
+    $('sKrw').textContent = '≈ 韩元 ₩' + Math.round(total*(state.rate||193)).toLocaleString('en-US');
+    $('dcTotal').textContent = total >= 10000 ? ('¥' + (total/10000).toFixed(1) + '万') : ('¥' + Math.round(total).toLocaleString('en-US'));
+
+    // 环形图
+    var grad = [], acc = 0;
+    CAT_NAMES.forEach(function(c){
+      var v = byCat[c].amt; if(v <= 0) return;
+      var s = acc/total*360, e = (acc+v)/total*360;
+      grad.push(CATS[c].color + ' ' + s.toFixed(2) + 'deg ' + e.toFixed(2) + 'deg');
+      acc += v;
+    });
+    $('donut').style.background = grad.length ? 'conic-gradient(' + grad.join(',') + ')' : '#eef4f2';
+
+    // 按类别
+    var lg = '';
+    CAT_NAMES.forEach(function(c){
+      var o = byCat[c]; if(o.n === 0) return;
+      var pct = total ? Math.round(o.amt/total*100) : 0;
+      var m = CATS[c];
+      lg += '<div class="cat-row" style="--c:' + m.color + ';--cbg:' + m.bg + '">'
+        + '<div class="cr-ico">' + m.icon + '</div>'
+        + '<div class="cr-mid"><div class="cr-top"><b>' + c + '</b><em>' + o.n + ' 笔</em>'
+        + '<span class="cr-val">' + fmt(o.amt) + '</span><span class="cr-pct">' + pct + '%</span></div>'
+        + '<div class="cr-bar"><i style="width:' + Math.max(pct, 2) + '%;background:' + m.color + '"></i></div></div></div>';
+    });
+    $('catLegend').innerHTML = lg || '<div class="empty" style="padding:6px 0">还没有花销，记一笔后按类别显示</div>';
+
+    // 每笔明细（按日期分组）
+    var host = $('expList');
+    if(!list.length){ host.innerHTML = '<div class="empty">还没有记录，上面记第一笔吧。</div>'; return; }
+    var groups = {}, order = [];
+    for(var i=0;i<list.length;i++){
+      var g = list[i].d || '其他';
+      if(!groups[g]){ groups[g] = []; order.push(g); }
+      groups[g].push(i);
+    }
+    order.sort(function(a,b){
+      var ia = DATE_ORDER.indexOf(a), ib = DATE_ORDER.indexOf(b);
+      if(ia < 0) ia = 99; if(ib < 0) ib = 99;
+      return ia - ib;
+    });
+    var html = '';
+    order.forEach(function(g){
+      var idxs = groups[g], sub = 0, rows = '';
+      for(var k=idxs.length-1;k>=0;k--){
+        var it = list[idxs[k]];
+        var meta = CATS[it.c] || FALLBACK_CAT;
+        var v = toCNY(Number(it.a)||0, it.cur); sub += v;
+        var title, subText;
+        if(it.c === '餐饮'){
+          title = it.n || it.item || '餐饮';
+          subText = '餐饮' + (it.item ? ' · ' + it.item : '');
+        } else {
+          title = it.item || it.n || it.c;
+          subText = it.c + (it.n ? ' · ' + it.n : '');
+        }
+        var right = '<b>' + fmt(v) + '</b>' + (it.cur === 'KRW' ? '<span>₩' + Number(it.a).toLocaleString('en-US') + '</span>' : '');
+        var left = it.photo
+          ? '<div class="tx-ico photo" title="点击看大图"><img src="' + escapeHtml(it.photo) + '" alt="照片"><span class="ic-badge">' + meta.icon + '</span></div>'
+          : '<div class="tx-ico" style="--cbg:' + meta.bg + '">' + meta.icon + '</div>';
+        rows += '<div class="lrow">' + left
+          + '<div class="tx-main"><b>' + escapeHtml(title) + '</b><span>' + escapeHtml(subText) + '</span></div>'
+          + '<div class="tx-amt">' + right + '</div>'
+          + '<button class="del" data-id="' + escapeHtml(it.id) + '" title="删除">×</button></div>';
+      }
+      html += '<div class="tg-head"><span>' + escapeHtml(DATE_LABEL[g] || g) + '</span><b>' + fmt(sub) + '</b></div>' + rows;
+    });
+    host.innerHTML = html;
+    host.querySelectorAll('.del').forEach(function(b){
+      b.addEventListener('click', function(){
+        var id = b.getAttribute('data-id');
+        if(!confirm('删掉这条记录？')) return;
+        state.ledger = state.ledger.filter(function(x){ return x.id !== id; });
+        save(); renderLedger();
+      });
+    });
+    host.querySelectorAll('.tx-ico.photo').forEach(function(el){
+      el.addEventListener('click', function(){
+        var img = el.querySelector('img');
+        $('lbImg').src = img.src; $('lb').classList.add('on');
+      });
+    });
+  }
+  $('lb').addEventListener('click', function(){ this.classList.remove('on'); $('lbImg').src = ''; });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ $('lb').classList.remove('on'); } });
+
+  fillItems();
+  updateBudget();
+  updateAmtHint();
+  renderLedger();
+  renderFxBar((state.fx && state.fx.rate) ? 'ok' : 'loading');
+  window.addEventListener('seoul-state', function(){
+    peopleEl.value=state.people; bFlight.value=state.budget.flight;
+    renderChecklist(); updateBudget(); renderLedger();
+  });
+  window.addEventListener('seoul-page', function(e){ if(e.detail==='ledger') loadFx(false); });
+  if(location.hash==='#ledger') loadFx(false);
+
+})();
+</script>
+</body>
+</html>

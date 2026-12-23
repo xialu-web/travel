@@ -1,0 +1,16 @@
+{
+  "name": "“夏”一站 “欢”乐出发—首尔",
+  "short_name": "首尔手记",
+  "description": "个人首尔旅行日志、仁川机场路线、行程、手记与旅行账本",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f4eb",
+  "theme_color": "#f7f4eb",
+  "lang": "zh-CN",
+  "icons": [
+    {"src":"seoul-icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"seoul-icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}
+  ]
+}
